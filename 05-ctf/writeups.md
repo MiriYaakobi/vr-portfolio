@@ -1,0 +1,26 @@
+# Module 05: CTF Challenges & Writeups
+
+This file serves as the main index for all Capture The Flag (CTF) challenges solved in Module 05, organized by platform and category. Each entry links directly to its detailed writeup and supporting files.
+
+---
+
+## 1. picoGym - Binary Exploitation (`picogym-binexp/`)
+
+* **Full Writeup:** [`picogym-binexp/writeup.md`](./picogym-binexp/writeup.md)
+* *Note:* The prerequisite challenge `format string 0` was completed earlier and is documented in [Module 03](../03-binexp-control-flow/writeup.md).
+
+| # | Challenge | Category / Topic | Folder | Writeup Link |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | **PIE TIME** | Defeating Mitigations (PIE / ASLR Bypass) | [`pie-time/`](./picogym-binexp/pie-time/) | [View Writeup](./picogym-binexp/writeup.md#challenge-1-pie-time) |
+| 2 | **heap 0** | Heap Buffer Overflow | [`heap-0/`](./picogym-binexp/heap-0/) | [View Writeup](./picogym-binexp/writeup.md#challenge-2-heap-0) |
+| 3 | **format string 1** | Format String Vulnerability (Stack Leak) | [`format-string-1/`](./picogym-binexp/format-string-1/) | [View Writeup](./picogym-binexp/writeup.md#challenge-3-format-string-1) |
+
+---
+
+## 2. picoGym - Reverse Engineering (`picogym-re/`)
+
+* **Full Writeup:** [`picogym-re/writeup.md`](./picogym-re/writeup.md)
+
+| # | Challenge | Category / Topic | Folder | Writeup Link |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | **Transformation** | Bitwise Operations & Unicode Encoding | [`transformation/`](./picogym-re/transformation/) | [View Writeup](./picogym-re/writeup.md#challenge-1-transformation) |
