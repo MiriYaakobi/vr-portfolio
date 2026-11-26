@@ -25,3 +25,4 @@ This file serves as the main index for all Capture The Flag (CTF) challenges sol
 | ----- | ----- | ----- | ----- | ----- | 
 | 1 | **Transformation** | Bitwise Operations & Unicode Encoding | [`transformation/`](./picogym-re/transformation/) | [View Writeup](./picogym-re/writeup.md#challenge-1-transformation) | 
 | 2 | **FactCheck** | Static & Dynamic Analysis (C++ PIE Binary) | [`factcheck/`](./picogym-re/factcheck/) | [View Writeup](./picogym-re/writeup.md#challenge-2-factcheck) | 
+| 3 | **Classic Crackme 0x100** | Static Analysis & Algorithm Reversal | [`classic-crackme-0x100/`](./picogym-re/classic-crackme-0x100/) | [View Writeup](./picogym-re/writeup.md#challenge-3-classic-crackme-0x100) | 

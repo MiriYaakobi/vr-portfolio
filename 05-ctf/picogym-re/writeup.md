@@ -82,3 +82,47 @@
 * **Solution:** Decompiled the C++ PIE binary in Ghidra to locate where the flag string (`local_248` at `$rbp - 0x240`) finishes building, calculated its offset from `main` (`0x600`), broke right before the string destructors in GDB, and read the assembled flag directly from memory.
 
 * **Flag:** `academy{wELF_d0N3_mate_55bcc32a}`
+
+---
+
+## Challenge 3: Classic Crackme 0x100
+
+* **Category:** Reverse Engineering (Static Analysis & Algorithm Reversal)
+
+* **Objective:** Reverse engineer a 64-bit C password-checking binary (`crackme100`) to recover the exact 50-character secret password and retrieve the flag from the remote service.
+
+* **Pattern & Methodology:**
+  Unlike `FactCheck`, this binary prompts for user input and validates it before printing the flag. My goal was to analyze the validation algorithm in Ghidra and write a Python script to invert it.
+
+1. **Initial Triage (`file`, `strings`, Execution):** Running `file crackme100` showed a 64-bit ELF executable (`x86-64`), dynamically linked, compiled with `-fno-pie`, `with debug_info`, and `not stripped`. Running `strings crackme100` revealed the prompt `Enter the secret password: `, a hardcoded sample flag (`academy{sample_flag}`), and references to `memcmp` and `scanf`. Running `./crackme100` with test inputs printed `FAILED!`.
+
+2. **Static Analysis in Ghidra:** Decompiling `main` in Ghidra gave very clean C code thanks to the included debug symbols. I observed that the program copies a 50-character target string (`"dhomvajazmxwwmiiuhpqctvzzsxxixjkmuproxkhdruonhytwl"`) into `output`, reads user input into `input`, transforms `input` inside a nested loop, and finally compares `input` against `output` using `memcmp`. Trying to pass `output` directly failed because the program encrypts `input` *before* the comparison.
+
+3. **Understanding the Encryption Algorithm:** Breaking down the nested loop (`for (i = 0; i < 3; i++)` and `for (i_1 = 0; i_1 < 50; i_1++)`), I saw that it runs 3 identical encryption rounds over every character:
+
+   * **Position-Based Shift:** For each index `i_1`, the bitwise operations using `0x55`, `0x33`, and `0xf` compute a `shift` value (a bitwise population count of `i_1 % 0xff`). Crucially, this `shift` depends **only on the character's index**, not on the character itself.
+
+   * **Caesar-Style Shift (Modulo 26):** The program converts each lowercase letter to a `0–25` range (`input[i_1] - 0x61`), adds `shift`, wraps the result within the alphabet using modulo 26 (`0x1a`), and converts it back to ASCII (`+ 'a'`).
+
+4. **Reversing the Algorithm (`solve.py`):** Because the forward encryption adds `shift` modulo 26 three times to turn the original password into `output`, I reversed the process in `solve.py` by starting from `output` and subtracting `shift` modulo 26 (`(val - shift) % 26`) for 3 rounds. Running `solve.py` produced the 50-character password: `delgsudrwgrnqdzwrbjhwkmntjolzlxvjojiiobvxilcevmeqc`.
+
+5. **Verification (Local & Remote):** Testing the recovered password against `./crackme100` locally printed `SUCCESS! Here is your flag: academy{sample_flag}`. Submitting the same password to the remote instance via `nc` returned the real flag.
+
+* **Execution Evidence (Terminal Output):**
+
+  ```
+  $ file crackme100
+  crackme100: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=82d3f6fc01a01a731daafa5e18dd521e69eb90c2, for GNU/Linux 3.2.0, with debug_info, not stripped
+
+  $ ./crackme100
+  Enter the secret password: delgsudrwgrnqdzwrbjhwkmntjolzlxvjojiiobvxilcevmeqc
+  SUCCESS! Here is your flag: academy{sample_flag}
+
+  $ nc chatelaine.cylabacademy.net 46121
+  Enter the secret password: delgsudrwgrnqdzwrbjhwkmntjolzlxvjojiiobvxilcevmeqc
+  SUCCESS! Here is your flag: academy{s0lv3_angry_symb0ls_08254898}
+  ```
+
+* **Solution:** Decompiled `crackme100` in Ghidra, identified the 3-round index-dependent Caesar shift cipher, and wrote `solve.py` to subtract the per-index shift modulo 26 three times from the hardcoded `output` string to recover the valid password.
+
+* **Flag:** `academy{s0lv3_angry_symb0ls_08254898}`
