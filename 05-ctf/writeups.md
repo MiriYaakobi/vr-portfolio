@@ -21,6 +21,7 @@ This file serves as the main index for all Capture The Flag (CTF) challenges sol
 
 * **Full Writeup:** [`picogym-re/writeup.md`](./picogym-re/writeup.md)
 
-| # | Challenge | Category / Topic | Folder | Writeup Link |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 | **Transformation** | Bitwise Operations & Unicode Encoding | [`transformation/`](./picogym-re/transformation/) | [View Writeup](./picogym-re/writeup.md#challenge-1-transformation) |
+| \# | Challenge | Category / Topic | Folder | Writeup Link | 
+| ----- | ----- | ----- | ----- | ----- | 
+| 1 | **Transformation** | Bitwise Operations & Unicode Encoding | [`transformation/`](./picogym-re/transformation/) | [View Writeup](./picogym-re/writeup.md#challenge-1-transformation) | 
+| 2 | **FactCheck** | Static & Dynamic Analysis (C++ PIE Binary) | [`factcheck/`](./picogym-re/factcheck/) | [View Writeup](./picogym-re/writeup.md#challenge-2-factcheck) | 
