@@ -1,26 +1,27 @@
 #!/usr/bin/env bash
-# הקמת סביבת מחקר ל-Cyber Security Researcher. להריץ ב-VM מבודד (Kali או Ubuntu).
+# Vulnerability Research lab environment setup script.
+# Run inside an isolated Linux VM (Kali or Ubuntu).
 set -e
 
-# בסיס: מהדר, debugger, git, python, docker
+# Core tools: compiler toolchain, debugger, git, Python, Docker, and checksec
 sudo apt update
 sudo apt install -y build-essential gdb git python3 python3-pip python3-venv docker.io docker-compose-plugin checksec
 
-# pwndbg: שכבת שיפור מעל gdb, משולבת היטב עם pwntools
+# pwndbg: GDB plugin for exploit development, integrates well with pwntools
 if [ ! -d pwndbg ]; then
   git clone https://github.com/pwndbg/pwndbg
   ( cd pwndbg && ./setup.sh )
 fi
 
-# pwntools בתוך virtualenv ייעודי
+# Install pwntools inside a dedicated Python virtual environment
 python3 -m venv ~/vr-venv
-# הפעלה: source ~/vr-venv/bin/activate
+# To activate: source ~/vr-venv/bin/activate
 ~/vr-venv/bin/pip install pwntools
 
-# Ghidra: דורש Java 21. ב-Kali זמין ישירות דרך apt
-sudo apt install -y ghidra || echo "אם apt לא מצא ghidra, יש להוריד מהאתר הרשמי של NSA"
+# Ghidra: requires Java 21 (available directly via apt on Kali)
+sudo apt install -y ghidra || echo "If apt could not find ghidra, download it manually from the official NSA website."
 
-# הוספת המשתמש לקבוצת docker כדי לא להריץ עם sudo כל פעם. יש להתחבר מחדש אחרי כן.
+# Add the current user to the docker group to run Docker without sudo (re-login required)
 sudo usermod -aG docker "$USER"
 
-echo "setup done. יש להפעיל: source ~/vr-venv/bin/activate"
+echo "Setup complete. Activate the virtual environment with: source ~/vr-venv/bin/activate"
