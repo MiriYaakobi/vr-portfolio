@@ -24,13 +24,14 @@ This file serves as the main index for all Capture The Flag (CTF) challenges sol
 | \# | Challenge | Category / Topic | Folder | Writeup Link | 
 | ----- | ----- | ----- | ----- | ----- | 
 | 1 | **Transformation** | Bitwise Operations & Unicode Encoding | [`transformation/`](./picogym-re/transformation/) | [View Writeup](./picogym-re/writeup.md#challenge-1-transformation) | 
-| 2 | **FactCheck** | Static & Dynamic Analysis (C++ PIE Binary) | [`factcheck/`](./picogym-re/factcheck/) | [View Writeup](./picogym-re/writeup.md#challenge-2-factcheck) | 
+| 2 | **FactCheck** | Static & Dynamic Analysis (C++ PIE Binary) | N/A (`Ghidra`) | [View Writeup](./picogym-re/writeup.md#challenge-2-factcheck) | 
 | 3 | **Classic Crackme 0x100** | Static Analysis & Algorithm Reversal | [`classic-crackme-0x100/`](./picogym-re/classic-crackme-0x100/) | [View Writeup](./picogym-re/writeup.md#challenge-3-classic-crackme-0x100) | 
 
 ## 3. picoGym — Web Exploitation (`picogym-web/`)
 
 * **Full Writeup:** [`picogym-web/writeup.md`](./picogym-web/writeup.md)
 
-| \# | Challenge | Category / Topic | Folder | Writeup Link | 
-| ----- | ----- | ----- | ----- | ----- | 
-| 1 | **Cookies** | HTTP Cookies Manipulation & Enumeration | [`cookies/`](./picogym-web/cookies/) | [View Writeup](./picogym-web/writeup.md#challenge-1-cookies) | 
+| \# | Challenge | Category / Topic | Folder | Writeup Link |
+| ----- | ----- | ----- | ----- | ----- |
+| 1 | **Cookies** | HTTP Cookies Manipulation & Enumeration | [`cookies/`](./picogym-web/cookies/) | [View Writeup](./picogym-web/writeup.md#challenge-1-cookies) |
+| 2 | **GET aHEAD** | HTTP Methods & Response Headers | N/A (`curl`) | [View Writeup](./picogym-web/writeup.md#challenge-2-get-ahead) |
