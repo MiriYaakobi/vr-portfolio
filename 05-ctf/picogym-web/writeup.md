@@ -84,3 +84,52 @@
 * **Solution:** Observed in Chrome DevTools that `index.php` responds differently to `GET` and `POST` requests, then used `curl -I` to send an HTTP `HEAD` request and retrieve the flag from the custom `flag` response header.
 
 * **Flag:** `academy{r3j3ct_th3_du4l1ty_57f62d9}`
+
+---
+
+## Challenge 3: SQLiLite
+
+* **Category:** Web Exploitation (SQL Injection - Authentication Bypass & HTML Inspection)
+
+* **Objective:** Bypass a vulnerable SQLite login form using SQL Injection (`SQLi`) to authenticate as `admin`, and inspect the resulting page to locate the hidden flag.
+
+* **Pattern & Methodology:**
+  Opening the challenge page displayed a standard login form with **Username** and **Password** fields. To understand how the backend processed credentials, I began with a normal test login before crafting a SQL injection payload.
+
+1. **Observing Normal Behavior & Query Disclosure:** I first entered dummy credentials (such as `admin` and `1234`) and clicked **Login**. Although the login failed, `login.php` printed debug information directly on the page, revealing the exact SQL query executed on the server:
+   `SELECT * FROM users WHERE name='admin' AND password='1234'`
+
+2. **Identifying the SQL Injection Vulnerability:** Seeing the raw query confirmed that the backend concatenates user input directly into the SQL statement without sanitization or parameterized queries. Because the `name` value is wrapped in single quotes (`'...'`), I could break out of the string literal, inject a boolean condition that always evaluates to `TRUE`, and comment out the password verification.
+
+3. **Crafting the Authentication Bypass Payload:** Targeting the `admin` user, I submitted `admin' OR 1=1 --` as the username (with any password, such as `1234`). The backend constructed and executed the following query:
+   `SELECT * FROM users WHERE name='admin' OR 1=1 --' AND password='1234'`
+
+   * `'` closes the `name` string literal early.
+
+   * `OR 1=1` forces the `WHERE` condition to always evaluate to `TRUE`.
+
+   * `--` starts a SQLite comment, causing the database to ignore the remaining `' AND password='1234'` clause.
+
+4. **Locating the Hidden Flag in DevTools:** Submitting the payload bypassed authentication and displayed the message: `"Logged in! But can you see the flag, it is in plainsight."` Since no flag was visible on the rendered page, I opened Chrome DevTools (`F12`) and inspected the **Elements** tab. Inside the `<body>` tag, I found a `<p hidden>` element containing the complete flag.
+
+* **Execution Evidence (Server Output & HTML Inspection):**
+
+  ```text
+  username: admin' OR 1=1 --
+  password: 1234
+  SQL query: SELECT * FROM users WHERE name='admin' OR 1=1 --' AND password='1234'
+
+  Logged in! But can you see the flag, it is in plainsight.
+  ```
+
+  ```html
+  <body>
+    <pre>...</pre>
+    <h1>Logged in! But can you see the flag, it is in plainsight.</h1>
+    <p hidden>Your flag is: academy{L00k5_l1k3_y0u_solv3d_it_b57ed0cd}</p>
+  </body>
+  ```
+
+* **Solution:** Exploited the unsanitized SQLite login query in `login.php` using the payload `admin' OR 1=1 --` to bypass authentication, then inspected the page source in Chrome DevTools to read the flag inside a `<p hidden>` element.
+
+* **Flag:** `academy{L00k5_l1k3_y0u_solv3d_it_b57ed0cd}`
