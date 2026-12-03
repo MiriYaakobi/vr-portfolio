@@ -41,11 +41,11 @@ This file serves as the main index for all Capture The Flag (CTF) challenges sol
 ---
 
 ## 4. pwn.college - BabyMem Series (`pwn-college-babymem/`)
- 
-**Full Writeup:** [`pwn-college-babymem/writeup.md`](./pwn-college-babymem/writeup.md)
- 
-*Note:* This series covers 5 curated pwn.college Memory Corruption challenges (Easy versions), each targeting a distinct exploitation technique: information leakage/stack layout, buffer overflows, integer/type-casting bugs, pointer corruption, and out-of-bounds array access.
- 
-| \# | Challenge | Category / Topic | Folder | Writeup Link |
-| ----- | ----- | ----- | ----- | ----- |
+
+* **Full Writeup:** [`pwn-college-babymem/writeup.md`](./pwn-college-babymem/writeup.md)
+
+* *Note:* This series covers 5 curated pwn.college Memory Corruption challenges (Easy versions), each targeting a distinct exploitation technique: information leakage/stack layout, buffer overflows, integer/type-casting bugs, pointer corruption, and out-of-bounds array access.
+
+| \# | Challenge | Category / Topic | Folder | Writeup Link | 
+| ----- | ----- | ----- | ----- | ----- | 
 | 1 | **Login Leakage (Easy)** | Memory Corruption (Stack Buffer Overflow) | N/A (CLI / Python) | [View Writeup](./pwn-college-babymem/writeup.md#challenge-1-login-leakage-easy) |
